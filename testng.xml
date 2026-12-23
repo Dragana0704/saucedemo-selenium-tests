@@ -6,4 +6,9 @@
             <class name="com.saucedemo.tests.LoginNegativeTest"/>
         </classes>
     </test>
+    <test name="Cart Tests">
+        <classes>
+            <class name="com.saucedemo.tests.CartTest"/>
+        </classes>
+    </test>
 </suite>
