@@ -1,0 +1,17 @@
+# Maven build output
+target/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# TestNG
+test-output/
+
+# OS
+Thumbs.db
+.DS_Store
