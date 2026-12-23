@@ -1,5 +1,11 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <suite name="SauceDemo Suite">
+    <!-- Known application bugs run separately, see testng-known-bugs.xml -->
+    <groups>
+        <run>
+            <exclude name="known-bugs"/>
+        </run>
+    </groups>
     <test name="Login Tests">
         <classes>
             <class name="com.saucedemo.tests.LoginTest"/>

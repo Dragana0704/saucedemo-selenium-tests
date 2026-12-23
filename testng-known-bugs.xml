@@ -1,0 +1,17 @@
+<!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
+<!-- Tests that fail because of known application bugs (see docs/bugs).
+     Run with: mvn test -DsuiteXmlFile=testng-known-bugs.xml
+     Methods are listed by name: including by group would also skip the browser setup in BaseTest. -->
+<suite name="SauceDemo Known Bugs">
+    <test name="Known Bugs">
+        <classes>
+            <class name="com.saucedemo.tests.CheckoutTest">
+                <methods>
+                    <include name="checkoutWithBlankFieldShowsRequiredFieldError"/>
+                    <include name="checkoutButtonIsDisabledWhenCartIsEmpty"/>
+                    <include name="itemTotalIsShownWithTwoDecimals"/>
+                </methods>
+            </class>
+        </classes>
+    </test>
+</suite>

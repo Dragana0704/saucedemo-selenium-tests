@@ -20,6 +20,7 @@ public final class TestData {
     public static final String NON_EXISTENT_USER       = "unknown_user";
     public static final String WRONG_PASSWORD          = "wrong_password";
     public static final String EMPTY                   = "";
+    public static final String BLANK                   = "   ";
 
     // Customer data for the checkout form
     public static final String FIRST_NAME  = "Test";

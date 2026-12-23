@@ -22,6 +22,9 @@ import java.util.List;
 
 /**
  * Checkout tests. Every test starts with a fresh browser, logged in, with an empty cart.
+ *
+ * Tests in the "known-bugs" group fail because of bugs in the application (see docs/bugs).
+ * They are excluded from testng.xml. Run them with: mvn test -DsuiteXmlFile=testng-known-bugs.xml
  */
 public class CheckoutTest extends BaseTest {
 
@@ -143,6 +146,32 @@ public class CheckoutTest extends BaseTest {
                 "User should stay on the checkout form");
     }
 
+    @DataProvider(name = "blankFields")
+    public Object[][] blankFields() {
+        return new Object[][] {
+                // first name,          last name,          postal code,          expected error
+                { TestData.BLANK,      TestData.LAST_NAME, TestData.POSTAL_CODE, ErrorMessages.FIRST_NAME_REQUIRED },
+                { TestData.FIRST_NAME, TestData.BLANK,     TestData.POSTAL_CODE, ErrorMessages.LAST_NAME_REQUIRED },
+                { TestData.FIRST_NAME, TestData.LAST_NAME, TestData.BLANK,       ErrorMessages.POSTAL_CODE_REQUIRED },
+        };
+    }
+
+    // Known bug: docs/bugs/BUG-001-checkout-accepts-blank-fields.md
+    @Test(dataProvider = "blankFields", groups = "known-bugs",
+          description = "8: A required field with only spaces shows which field is required")
+    public void checkoutWithBlankFieldShowsRequiredFieldError(String firstName, String lastName,
+                                                              String postalCode, String expectedError) {
+        addProductsAndOpenCart(ONE_PRODUCT);
+        cartPage.clickCheckout();
+
+        submitInformation(firstName, lastName, postalCode);
+
+        Assert.assertTrue(informationPage.isErrorMessageDisplayed(),
+                "A field with only spaces should be rejected with: " + expectedError);
+        Assert.assertEquals(informationPage.getErrorMessage(), expectedError,
+                "Error message for a field with only spaces is not correct");
+    }
+
     @Test(description = "A: Clicking X on the form error message hides it")
     public void closingFormErrorMessageHidesIt() {
         addProductsAndOpenCart(ONE_PRODUCT);
@@ -196,6 +225,22 @@ public class CheckoutTest extends BaseTest {
                 "Item total is not the sum of the product prices");
     }
 
+    // Known bug: docs/bugs/BUG-003-item-total-not-formatted.md
+    // Only some product combinations show the bug, Bike Light + Fleece Jacket is one of them
+    @Test(groups = "known-bugs",
+          description = "BUG-003: Item total is shown with exactly two decimals")
+    public void itemTotalIsShownWithTwoDecimals() {
+        goToOverview(List.of(TestData.BIKE_LIGHT, TestData.FLEECE_JACKET));
+
+        BigDecimal expectedItemTotal = BigDecimal.ZERO;
+        for (String price : overviewPage.getItemPrices()) {
+            expectedItemTotal = expectedItemTotal.add(new BigDecimal(price.replace("$", "")));
+        }
+
+        Assert.assertEquals(overviewPage.getItemTotalText(), "Item total: $" + expectedItemTotal,
+                "Item total should be shown with exactly two decimals");
+    }
+
     @Test(description = "11: Total is item total plus the tax shown on the page")
     public void totalEqualsItemTotalPlusTax() {
         goToOverview(THREE_PRODUCTS);
@@ -236,5 +281,18 @@ public class CheckoutTest extends BaseTest {
                 "Cart icon should open the cart");
         Assert.assertEquals(cartPage.getItemNames(), THREE_PRODUCTS,
                 "Cart should keep its products after Cancel on the overview");
+    }
+
+    // ---------- Empty cart ----------
+
+    // Known bug: docs/bugs/BUG-002-checkout-enabled-with-empty-cart.md
+    // A disabled button cannot be clicked, so this check covers both parts of scenario 14
+    @Test(groups = "known-bugs",
+          description = "14: Checkout button is disabled when the cart is empty")
+    public void checkoutButtonIsDisabledWhenCartIsEmpty() {
+        header.clickCartIcon();
+
+        Assert.assertFalse(cartPage.isCheckoutButtonEnabled(),
+                "Checkout button should be disabled when the cart is empty");
     }
 }
