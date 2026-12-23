@@ -16,6 +16,7 @@ public class CartPage extends BasePage {
     // Locators
     private final By cartList         = By.cssSelector("[data-test='cart-list']");
     private final By continueShopping = By.cssSelector("[data-test='continue-shopping']");
+    private final By checkoutButton   = By.id("checkout");
     // Locators inside one cart row
     private final By itemPrice        = By.cssSelector("[data-test='inventory-item-price']");
     private final By itemQuantity     = By.cssSelector("[data-test='item-quantity']");
@@ -66,5 +67,14 @@ public class CartPage extends BasePage {
 
     public void clickContinueShopping() {
         click(continueShopping);
+    }
+
+    public void clickCheckout() {
+        click(checkoutButton);
+    }
+
+    /** True if the Checkout button can be used (it has no "disabled" attribute). */
+    public boolean isCheckoutButtonEnabled() {
+        return waitForVisible(checkoutButton).isEnabled();
     }
 }

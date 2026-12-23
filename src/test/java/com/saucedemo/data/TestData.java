@@ -21,6 +21,11 @@ public final class TestData {
     public static final String WRONG_PASSWORD          = "wrong_password";
     public static final String EMPTY                   = "";
 
+    // Customer data for the checkout form
+    public static final String FIRST_NAME  = "Test";
+    public static final String LAST_NAME   = "User";
+    public static final String POSTAL_CODE = "1000";
+
     // Product names, exactly as shown on the site
     public static final String BACKPACK      = "Sauce Labs Backpack";
     public static final String BIKE_LIGHT    = "Sauce Labs Bike Light";

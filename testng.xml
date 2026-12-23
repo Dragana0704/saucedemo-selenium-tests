@@ -11,4 +11,10 @@
             <class name="com.saucedemo.tests.CartTest"/>
         </classes>
     </test>
+    <test name="Checkout Tests">
+        <classes>
+            <class name="com.saucedemo.tests.CheckoutTest"/>
+            <class name="com.saucedemo.tests.CheckoutAccessTest"/>
+        </classes>
+    </test>
 </suite>
