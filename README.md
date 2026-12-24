@@ -20,6 +20,12 @@ Automated UI tests for [saucedemo.com](https://www.saucedemo.com), a public demo
 - Opening the inventory page without logging in
 - Closing the error message
 
+**Product sorting**
+- Default sorting when the page opens
+- Sorting by name (A to Z, Z to A) and by price (low to high, high to low)
+- Cart contents and Remove buttons after sorting
+- Sorting after opening a product and going back (known bug)
+
 **Shopping cart**
 - Adding products from the product list and the product details page
 - Removing products from the cart, the product list and the details page
@@ -47,7 +53,7 @@ Automated UI tests for [saucedemo.com](https://www.saucedemo.com), a public demo
 ```
 src/test/java/com/saucedemo/
 ├── base/    # browser setup and teardown
-├── data/    # test users, product names, expected texts
+├── data/    # test users, product names, sort options, expected texts
 ├── pages/   # page objects
 └── tests/   # test classes
 docs/bugs/              # bug reports

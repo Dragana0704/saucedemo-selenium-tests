@@ -12,6 +12,11 @@
                     <include name="itemTotalIsShownWithTwoDecimals"/>
                 </methods>
             </class>
+            <class name="com.saucedemo.tests.SortingTest">
+                <methods>
+                    <include name="sortingIsKeptAfterReturningFromProductDetails"/>
+                </methods>
+            </class>
         </classes>
     </test>
 </suite>
