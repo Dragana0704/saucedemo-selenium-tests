@@ -31,6 +31,11 @@ public class CartPage extends BasePage {
         return wait.until(ExpectedConditions.urlContains("cart.html"));
     }
 
+    /** Waits until the cart is really shown. The URL changes a moment earlier than the page. */
+    public void waitUntilShown() {
+        waitForVisible(cartList);
+    }
+
     /** Names of all products in the cart, in the order shown. Empty list if the cart is empty. */
     public List<String> getItemNames() {
         waitForVisible(cartList);

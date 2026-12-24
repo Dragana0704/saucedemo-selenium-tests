@@ -17,6 +17,11 @@
                     <include name="sortingIsKeptAfterReturningFromProductDetails"/>
                 </methods>
             </class>
+            <class name="com.saucedemo.tests.MenuTest">
+                <methods>
+                    <include name="resetAppStateChangesButtonsBackToAddToCart"/>
+                </methods>
+            </class>
         </classes>
     </test>
 </suite>

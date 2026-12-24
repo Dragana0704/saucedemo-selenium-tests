@@ -18,6 +18,11 @@ public class ProductDetailsPage extends BasePage {
         super(driver);
     }
 
+    /** Waits until the product details are really shown. The URL changes a moment earlier than the page. */
+    public void waitUntilShown() {
+        waitForVisible(backToProducts);
+    }
+
     public ProductDetailsPage clickAddToCart() {
         click(addToCartButton);
         return this;

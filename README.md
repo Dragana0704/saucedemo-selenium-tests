@@ -32,7 +32,14 @@ Automated UI tests for [saucedemo.com](https://www.saucedemo.com), a public demo
 - Cart badge count, product names, prices and quantities
 - Continue Shopping and Back to products navigation
 - Cart contents after page refresh, and after logout and login
-- Reset App State
+
+**Side menu**
+- Logout, and opening the inventory page after logout
+- Reset App State (known bug: product buttons are not reset)
+- All Items from the cart and from the product details page
+- About link address
+- Dynamic Catalog links: Spinner, Slider and Lazy Load page titles
+- Closing the menu
 
 **Checkout**
 - Complete order with one and with several products
@@ -53,7 +60,7 @@ Automated UI tests for [saucedemo.com](https://www.saucedemo.com), a public demo
 ```
 src/test/java/com/saucedemo/
 ├── base/    # browser setup and teardown
-├── data/    # test users, product names, sort options, expected texts
+├── data/    # test users, product names, sort options, menu data, expected texts
 ├── pages/   # page objects
 └── tests/   # test classes
 docs/bugs/              # bug reports

@@ -186,24 +186,6 @@ public class CartTest extends BaseTest {
                 "Button on the details page should change back to Add to cart");
     }
 
-    @Test(description = "E: Reset App State empties the cart")
-    public void resetAppStateEmptiesCart() {
-        inventoryPage.clickAddToCart(TestData.BACKPACK)
-                     .clickAddToCart(TestData.BIKE_LIGHT);
-
-        header.clickMenuButton();
-        header.clickResetAppStateLink();
-
-        Assert.assertTrue(header.isCartBadgeHidden(),
-                "Cart badge should disappear after Reset App State");
-
-        header.clickCloseMenuButton();
-        header.clickCartIcon();
-
-        Assert.assertTrue(cartPage.getItemNames().isEmpty(),
-                "Cart should be empty after Reset App State");
-    }
-
     // ---------- Navigation ----------
 
     @Test(description = "9: Continue Shopping goes back to the product list and keeps the badge")
